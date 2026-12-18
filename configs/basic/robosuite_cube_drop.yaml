@@ -1,0 +1,14 @@
+inherit: "configs/basic/base.yaml"
+
+basic:
+    env_spec: "envs.robosuite:CUBE_DROP"  # the environment, as package.module:EnvSpec
+    reward_dim: 6
+
+env:
+    horizon: 500
+    camera_position: [0.5, 0.0, 0.5]
+    camera_lookat: [0.0, 0, 0.05]
+    camera_fovy_deg: 30
+
+symmetry_train:
+    w_reg: 0.01

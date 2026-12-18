@@ -1,0 +1,19 @@
+# MIRROR: all four loss terms are on (adversarial, identity, compatibility, invertibility).
+inherit: "configs/data_collection/robosuite_hammer_lift_all.yaml"
+
+basic:
+    symmetry_model: "data/symmetry_models/robosuite_hammer_lift_mirror/RANDOM_SEED/CHECKPOINT_STEP"
+
+group_train:
+    group: "so2"
+    param:
+
+group_eval:
+    group: "c8"
+    param:
+
+symmetry_train:
+    w_adv: 1.0
+    w_id: 1.0
+    w_comp: 1.0
+    w_inv: 1.0

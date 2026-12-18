@@ -1,0 +1,32 @@
+# Versions of the environment used for the paper's experiments.
+# Tested with Python 3.10 on Linux x86_64 with an NVIDIA GPU; see the README for installation.
+
+# Simulation
+mujoco==3.6.0  # robosuite accepts any mujoco>=3.2.3, and other versions can change the dynamics
+mink==1.1.0  # robosuite dependency; mink 1.1.1 and later require mujoco>=3.8.1
+robosuite==1.5.1
+gymnasium==1.2.3  # >=1.0 needed: TransformObservation/TransformAction take *_space
+stable-baselines3==2.8.0  # no [extra]: only VecEnv classes are used, and [extra] adds GPL ale-py
+
+# Deep learning. The PyPI torch wheel is the CUDA 13.0 build, which needs NVIDIA driver 580 or
+# newer. For another CUDA version or CPU only, install torch from the PyTorch index first.
+torch==2.11.0
+torchvision==0.26.0
+
+# Numerics, data and plotting
+numpy==2.2.6
+scipy==1.15.3
+POT==0.9.6.post1  # Python Optimal Transport, imported as ot
+scikit-learn==1.7.2
+h5py==3.16.0
+PyYAML==6.0.3
+tqdm==4.67.3
+matplotlib==3.10.8
+seaborn==0.13.2
+opencv-python==4.13.0.92  # GUI build: robosuite requires it; mirror.run_behavior_policy opens a window
+
+# Logging and videos
+wandb==0.26.0
+moviepy==2.2.1  # wandb.Video needs it, even with WANDB_MODE=disabled
+imageio==2.37.3
+imageio-ffmpeg==0.6.0  # ffmpeg binary for the mp4 rollout videos (libx264)

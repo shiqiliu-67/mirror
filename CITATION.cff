@@ -1,0 +1,60 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+type: software
+title: "MIRROR: Reflecting Hidden Symmetries from Offline Robot Interaction Data"
+authors:
+  - family-names: Liu
+    given-names: Shiqi
+    affiliation: Carnegie Mellon University
+  - family-names: Yao
+    given-names: Yihang
+    affiliation: Carnegie Mellon University
+  - family-names: Huang
+    given-names: Peide
+    affiliation: Carnegie Mellon University
+  - family-names: Xu
+    given-names: Mengdi
+    affiliation: Stanford University
+  - family-names: Zhao
+    given-names: Ding
+    affiliation: Carnegie Mellon University
+url: "https://pomdp-mirror.github.io"
+keywords:
+  - robotics
+  - imitation learning
+  - behavior cloning
+  - symmetry discovery
+  - equivariance
+  - robosuite
+  - MuJoCo
+preferred-citation:
+  type: conference-paper
+  title: "MIRROR: Reflecting Hidden Symmetries from Offline Robot Interaction Data"
+  authors:
+    - family-names: Liu
+      given-names: Shiqi
+      affiliation: Carnegie Mellon University
+    - family-names: Yao
+      given-names: Yihang
+      affiliation: Carnegie Mellon University
+    - family-names: Huang
+      given-names: Peide
+      affiliation: Carnegie Mellon University
+    - family-names: Xu
+      given-names: Mengdi
+      affiliation: Stanford University
+    - family-names: Zhao
+      given-names: Ding
+      affiliation: Carnegie Mellon University
+  collection-title: "Conference on Robot Learning (CoRL)"
+  conference:
+    name: "Conference on Robot Learning (CoRL 2026)"
+  year: 2026
+  url: "https://arxiv.org/abs/2610.17422"
+  identifiers:
+    - type: doi
+      value: "10.48550/arXiv.2610.17422"
+      description: DOI of the arXiv version
+    - type: other
+      value: "arXiv:2610.17422"
+      description: arXiv identifier (primary class cs.RO)

@@ -1,0 +1,119 @@
+basic:
+    eval_dataset_size: 10000
+    train_dataset_size: 100000
+    obs_feature_checkpoint: 100000
+    symmetry_checkpoint: 100000
+    num_equiv_action: 4
+    num_invar_action: 8
+    num_equiv_obs: 16
+    num_invar_obs: 32
+    lie_dim: 2
+
+env:
+    observation_modes: []
+    camera_position: [0.6, 0.0, 0.5]
+    camera_lookat: [0.1, 0, 0.0]
+    camera_fovy_deg: 48
+
+# ----------------------------------------------------------------
+# Normalizers
+# ----------------------------------------------------------------
+obs_raw_normalizer:
+    agentview_image:
+        method: "range"
+        squash: "tanh"
+
+action_normalizer:
+    method: "range"
+    squash: "tanh"
+
+obs_normalizer:
+    method: "none"
+    squash: "none"
+
+reward_normalizer:
+    method: "standard"
+    squash: "none"
+
+# ----------------------------------------------------------------
+# Observation feature extraction
+# ----------------------------------------------------------------
+obs_raw_autoencoder:
+    agentview_image:
+        type: "cnn"
+        latent_dim: 16
+        encoder_hidden_dims: [4, 8, 16, 32, 64]
+        decoder_hidden_dims: [128, 64, 32, 16, 8]
+        encoder_mid_dims: [64,]
+        decoder_mid_dims: [64,]
+        activation_cls: "SiLU"
+        activation_args: []
+        encoder_normalization: "layer"
+        decoder_normalization: "layer"
+        encoder_pooling: "none"
+        encoder_spectral_norm: false
+        decoder_spectral_norm: true
+        use_residual: true
+        use_reparameterize: false
+        use_spherical_latent: true
+
+obs_feature_train:
+    agentview_image:
+        recon_loss_type: "l1"
+        lr_autoencoder: 2.0e-4
+        lr_discriminator: 2.0e-4
+        batch_size: 32
+        num_steps: 100000
+
+# ----------------------------------------------------------------
+# POMDP symmetry discovery
+# ----------------------------------------------------------------
+group_train:
+    group: "c8"
+    param:
+
+group_eval:
+    group: "c8"
+    param:
+
+action_autoencoder:
+    encoder_hidden_dim: 128
+    decoder_hidden_dim: 256
+    activation_cls: "GELU"
+    activation_args: []
+    encoder_normalization: "layer"
+    decoder_normalization: "layer"
+    use_reparameterize: false
+    use_residual: true
+    use_orthogonal: false
+    use_spherical_latent: true
+    encoder_spectral_norm: false
+    decoder_spectral_norm: false
+
+obs_autoencoder:
+    encoder_hidden_dim: 128
+    decoder_hidden_dim: 256
+    activation_cls: "GELU"
+    activation_args: []
+    encoder_normalization: "layer"
+    decoder_normalization: "layer"
+    use_reparameterize: true
+    use_residual: true
+    use_orthogonal: false
+    spherical_input: true
+    use_spherical_latent: true
+    encoder_spectral_norm: false
+    decoder_spectral_norm: false
+
+symmetry_discriminator:
+    # Empty: SymmetryDiscriminator uses its default arguments.
+
+symmetry_train:
+    lr_autoencoder: 1.0e-4
+    lr_generator: 1.0e-4
+    lr_discriminator: 1.0e-4
+    reg_warmup_steps: 100
+    batch_size: 4096
+    adv_loss_type: "hinge"
+    discriminator_steps: 1
+    num_steps: 100000

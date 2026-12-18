@@ -1,0 +1,16 @@
+inherit: "configs/basic/robosuite_cube_drop.yaml"
+
+env:
+    observation_modes: [
+        "cube_pos", 
+        "cube_yaw",
+        "pot_pos",
+        "pot_yaw",
+        "robot_eef_pos",
+        "robot_eef_yaw",
+    ]
+    task_names: ["all"]
+
+behavior_policy:
+    algorithm: "script"
+

@@ -1,0 +1,21 @@
+inherit: "configs/basic/base.yaml"
+
+basic:
+    env_spec: "envs.robosuite:DRAWER_CLOSE"  # the environment, as package.module:EnvSpec
+    reward_dim: 4
+
+env:
+    horizon: 200
+    camera_position: [0.45, 0.0, 0.45]
+    camera_lookat: [0.05, 0, 0.0]
+    camera_fovy_deg: 55
+
+# ----------------------------------------------------------------
+# Observation feature extraction
+# ----------------------------------------------------------------
+obs_raw_autoencoder:
+    agentview_image:
+        latent_dim: 64
+
+symmetry_train:
+    w_reg: 0.01

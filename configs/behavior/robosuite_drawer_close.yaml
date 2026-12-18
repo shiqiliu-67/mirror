@@ -1,0 +1,15 @@
+inherit: "configs/basic/robosuite_drawer_close.yaml"
+
+env:
+    observation_modes: [
+        "robot_eef_pos", 
+        "robot_eef_yaw", 
+        "drawer_handle_pos", 
+        "drawer_yaw", 
+        "drawer_open_percent", 
+        "agentview_image"
+    ]
+    task_names: ["all"]
+    
+behavior_policy:
+    algorithm: "script"

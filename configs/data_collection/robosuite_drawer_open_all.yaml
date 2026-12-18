@@ -1,0 +1,19 @@
+inherit: "configs/behavior/robosuite_drawer_open.yaml"
+
+basic:
+    obs_feature_model:
+        agentview_image: "data/obs_feature_models/robosuite_drawer_open_all/agentview_image/RANDOM_SEED/CHECKPOINT_STEP"
+
+env:
+    observation_modes: ["agentview_image"]
+    task_names: ["all"]
+    task_weights: [1.0]
+
+behavior_policy_config: "configs/behavior/robosuite_drawer_open.yaml"
+
+train_dataset:
+    path: "data/datasets/robosuite_drawer_open_all/RANDOM_SEED/train.hdf5"
+
+eval_dataset:
+    path: "data/datasets/robosuite_drawer_open_all/RANDOM_SEED/eval.hdf5"
+

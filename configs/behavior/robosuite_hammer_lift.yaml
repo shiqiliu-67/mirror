@@ -1,0 +1,14 @@
+inherit: "configs/basic/robosuite_hammer_lift.yaml"
+
+env:
+    observation_modes: [
+        "hammer_pos", 
+        "hammer_yaw",
+        "robot_eef_pos",
+        "robot_eef_yaw",
+    ]
+    task_names: ["all"]
+
+behavior_policy:
+    algorithm: "script"
+

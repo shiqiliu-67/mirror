@@ -1,0 +1,47 @@
+# Python caches and build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+
+# Virtual environments and local environment files
+.venv/
+venv/
+env/
+.env
+
+# Editors and operating systems
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+
+# Pipeline outputs, written relative to the repository root:
+# data/ holds datasets, checkpoints and videos; evaluation_results/ holds
+# success rates, symmetry metrics, tables and figures; wandb/ holds W&B logs.
+/data/
+/evaluation_results/
+/wandb/
+
+# Checkpoints, datasets and archives (scripts/zip_results.sh writes data.zip and
+# evaluation_results.zip)
+*.pt
+*.pth
+*.ckpt
+*.hdf5
+*.h5
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+
+# Written by MuJoCo when it reports a warning or an error
+MUJOCO_LOG.TXT
